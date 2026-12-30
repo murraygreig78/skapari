@@ -23,7 +23,7 @@ categories.push(...categoryMap.values());
 // Optimize project images for thumbnails using Cloudflare Image Resizing
 // Thumbnail size: 600px width (2x for retina = 1200px max)
 // Height: 300px (2x for retina = 600px max)
-const USE_CLOUDFLARE_IMAGE_RESIZING = true;
+const USE_CLOUDFLARE_IMAGE_RESIZING = import.meta.env.PROD; // raw images in local dev (no /cdn-cgi/ locally)
 
 const optimizedProjects = projectsData.map(project => {
   const thumbnailSrc = project.images && project.images.length > 0 
