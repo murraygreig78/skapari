@@ -1,0 +1,121 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+import circleLightsLeft from '../assets/images/circle_lights_left.png';
+import circleLightsBottom from '../assets/images/circle_lights_bottom.png';
+
+// Unlisted page: not linked from any navigation, and noindex until it is launched.
+const bandImage = `${import.meta.env.BASE_URL}images/projects/radisson-collection-hotel-waterfront-cape-town/radisson-collection-hotel-waterfront-cape-town-19.jpg`;
+---
+
+<Layout title="Skapari - ID Construction Management" noindex>
+  <div class="wrapper">
+    <Nav navclass="header" />
+
+    <section class="section">
+      <div class="container-fluid">
+        <div class="overlay-content">
+          <h1 class="text-right main-heading page-heading">ID construction management</h1>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-dark section">
+      <div class="container-fluid">
+        <div class="row align-items-center">
+          <div class="d-none d-md-block col-md-4">
+            <Image src={circleLightsLeft} alt="" class="img-fluid" style="max-height: 100vh" />
+          </div>
+          <div class="col-md-8">
+            <h2 class="h3 skapari-heading">BRINGING DESIGN INTENT TO LIFE <span>with precision and purpose</span></h2>
+            <p class="lead-line">
+              The success of an interior design project lies not only in the strength of its design, but in how
+              faithfully that design is realised on site.
+            </p>
+            <p>
+              Skapari offers ID Construction Management as an additional specialist service, working in conjunction
+              with our interior design offering to help ensure that the approved design is translated accurately into
+              the finished space.
+            </p>
+            <div class="d-block d-md-none">
+              <Image src={circleLightsBottom} alt="" class="img-fluid mx-auto d-block mt-4" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-10 offset-md-1 col-lg-8 offset-lg-2">
+            <p>
+              Through specialist site inspections, design compliance reviews and coordination with contractors and
+              project teams, the service focuses on safeguarding the integrity of the design throughout the
+              construction and implementation process.
+            </p>
+            <p>
+              From the verification of materials and finishes to the review of workmanship, detailing and
+              installation, our objective is to identify discrepancies, address design-related challenges and ensure
+              that the quality and intent of the original design are maintained.
+            </p>
+            <p>
+              Delivered in collaboration with specialist external professionals, our ID Construction Management
+              service provides clients with an additional level of oversight and reassurance during the construction
+              phase.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <img
+      class="image-band"
+      src={bandImage}
+      alt="Guest room at the Radisson Collection Hotel, Waterfront Cape Town"
+      loading="lazy"
+      decoding="async"
+    />
+
+    <section class="bg-dark section">
+      <div class="container-fluid">
+        <div class="row">
+          <div class="col-md-10 offset-md-1 col-lg-8 offset-lg-2 text-center">
+            <p class="commitment">
+              Our commitment is to bridge the gap between the design envisioned and the space ultimately delivered,
+              ensuring that every detail remains true to the original design intent.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <Footer />
+</Layout>
+
+<style>
+  .page-heading {
+    font-size: clamp(2.25rem, 7vw, 5rem);
+  }
+
+  .lead-line {
+    font-weight: 300;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .image-band {
+    display: block;
+    width: 100%;
+    height: clamp(14rem, 70vh, 44rem);
+    object-fit: cover;
+  }
+
+  .commitment {
+    font-weight: 300;
+    font-size: clamp(1.15rem, 2vw, 1.5rem);
+    margin: 0;
+  }
+</style>
