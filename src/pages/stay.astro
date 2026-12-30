@@ -1,0 +1,770 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/images/skapari.svg';
+import heroImage from '../assets/images/stay/hero.jpg';
+import turnkeyImage from '../assets/images/stay/turnkey.jpg';
+import naturalImage from '../assets/images/stay/natural.jpg';
+import contemporaryImage from '../assets/images/stay/contemporary.jpg';
+import africanImage from '../assets/images/stay/african.jpg';
+import bedroomImage from '../assets/images/stay/bedroom.jpg';
+import bathroomImage from '../assets/images/stay/bathroom.jpg';
+
+// Unlisted campaign page: not linked from any navigation. Shared through social media and ads.
+// Images come only from projects marked "Conceptual" in projects.json (client request).
+// Remove `noindex` below if the client wants it to appear in search results.
+
+const enquiryEmails = 'jacky@skapari.co.za,riejean@skapari.co.za';
+
+const designEdit = [
+  'An assessment of your space',
+  'A suggested furniture layout, where applicable',
+  'A design concept and moodboard',
+  'Colour palette and material direction',
+  'Suggested lighting and finishes',
+  'Furniture and décor recommendations',
+  'A digital presentation to work from',
+];
+
+const designUpgrades = [
+  'More rooms',
+  '3D visualisations',
+  'A detailed furniture and fittings schedule',
+  'A shopping and supplier list',
+  'A one-on-one design consultation',
+];
+
+const turnkeyEdit = [
+  'Everything in The Design Edit',
+  'Furniture, headboards and bedside tables',
+  'Bed, mattress and linen',
+  'Lighting, artwork, mirrors and soft furnishings',
+  'Kitchen, bathroom and guest essentials',
+  'Ordering and supplier coordination',
+  'Delivery, installation and final styling',
+];
+
+const steps = [
+  {
+    title: 'Tell us about your space',
+    body: 'Send photographs or a video, rough measurements, a floor plan if you have one, and your budget.',
+  },
+  {
+    title: 'We create your design',
+    body: 'Our designers develop a concept for your rooms, your guests and the way the place will be used.',
+  },
+  {
+    title: 'We bring it together',
+    body: 'Take the design and do it yourself, or leave the ordering, delivery and styling to us.',
+  },
+];
+
+const collections = [
+  { name: 'The Natural Edit', look: 'Warm timber, linen and earthy tones', image: naturalImage, alt: 'Dining room with pale timber panelling, a round table and teal chairs' },
+  { name: 'The Contemporary Edit', look: 'Clean lines, muted colours and modern finishes', image: contemporaryImage, alt: 'Apartment kitchen and living area with grey dining chairs, a blue sofa and a city view' },
+  { name: 'The African Edit', look: 'Local craftsmanship, texture, art and natural materials', image: africanImage, alt: 'Bedroom with woven wall texture, patterned cushions, a ringed mirror and a carved timber table' },
+];
+
+const rooms = [
+  { label: 'The bedroom', look: 'Headboard, bedside tables, bed, linen, lighting and art', image: bedroomImage, alt: 'Bedroom with a dark feature wall, framed artwork, a blue daybed and a marble desk' },
+  { label: 'The bathroom', look: 'Mirrors, towels, accessories and guest amenities', image: bathroomImage, alt: 'Bathroom with a marble bath, a large protea artwork and a dark green vanity' },
+];
+
+const essentials = [
+  { room: 'Bedroom', items: 'Pillows, protectors, linen, hangers, bedside lighting' },
+  { room: 'Bathroom', items: 'Towels, bath mats, hairdryer, guest amenities' },
+  { room: 'Kitchen', items: 'Crockery, cutlery, glassware' },
+  { room: 'Welcome', items: 'Kettle, guestroom tray, hospitality accessories' },
+];
+
+const questions = [
+  {
+    q: 'Do I need floor plans?',
+    a: 'No. If you have them, send them. If not, photographs or a video and basic measurements are enough to start.',
+  },
+  {
+    q: 'What will it cost?',
+    a: 'The Design Edit is a fixed fee, with a set fee for each extra room. The Turnkey Edit has a fixed design fee; furniture, procurement and installation are quoted separately, so you can see what each part costs.',
+  },
+  {
+    q: 'Can I start with the design and decide on the rest later?',
+    a: 'Yes. The Turnkey Edit includes everything in The Design Edit, so the design is the first step either way.',
+  },
+  {
+    q: 'I am furnishing my own home, not a rental. Can you help?',
+    a: 'Yes. Both packages suit a new apartment, an investment property or a small home.',
+  },
+];
+---
+
+<Layout
+  title="Skapari Stay | Interiors for guesthouses and holiday rentals"
+  description="Interior design and furnishing for Airbnb hosts, B&Bs and guesthouses, from a hotel design studio. Take the design and do it yourself, or let us furnish it for you."
+  shareImage="images/stay/skapari-stay-share.jpg"
+  noindex
+>
+  <div class="wrapper stay">
+    <Nav navclass="header bg-dark" />
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <Image src={logo} alt="Skapari" class="hero-logo" loading="eager" />
+          <h1>stay</h1>
+          <p class="hero-line">Your space. Our expertise. A place to stay.</p>
+          <p>
+            Interior design and furnishing for Airbnb hosts, guesthouses and holiday homes, from a studio that
+            designs hotels.
+          </p>
+          <a class="button button-light" href="#start">Start your project</a>
+        </div>
+        <div class="hero-image">
+          <Image
+            src={heroImage}
+            alt="Pale grey bedroom with an upholstered bed, blue cushions, a desk and an armchair"
+            widths={[640, 1080, 1728, 2400]}
+            sizes="(min-width: 900px) 58vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </section>
+
+      <section class="band intro">
+        <p class="statement">
+          Guests decide on your place from the photographs, and remember it for how well it worked. We design for both.
+        </p>
+        <p>
+          Skapari designs hotels across Africa and the Middle East. Skapari Stay brings that thinking to smaller
+          places: a first B&amp;B, a holiday apartment, a cottage in the garden or a home of your own.
+        </p>
+      </section>
+
+      <section class="band packages" id="packages">
+        <h2>Two ways to work with us</h2>
+        <div class="package-grid">
+          <article class="package">
+            <h3>The Design Edit</h3>
+            <p class="package-line">We design it. You put it together.</p>
+            <ul>{designEdit.map((item) => <li>{item}</li>)}</ul>
+            <p class="package-note"><strong>Add if you need it:</strong> {designUpgrades.join(', ').toLowerCase().replace('3d', '3D')}.</p>
+            <p class="package-price">Fixed fee</p>
+            <a class="button" href="#start" data-choose="The Design Edit">Choose The Design Edit</a>
+          </article>
+          <article class="package package-dark">
+            <h3>The Turnkey Edit</h3>
+            <p class="package-line">We design, source, furnish and style it.</p>
+            <ul>{turnkeyEdit.map((item) => <li>{item}</li>)}</ul>
+            <p class="package-note">You get a furnished, guest-ready property without managing a string of suppliers.</p>
+            <p class="package-price">Fixed design fee, with furnishing and installation quoted separately</p>
+            <a class="button button-light" href="#start" data-choose="The Turnkey Edit">Choose The Turnkey Edit</a>
+          </article>
+        </div>
+      </section>
+
+      <div class="wide-image">
+        <Image src={turnkeyImage} alt="Living room with a blue sofa, a timber ceiling panel and a wall of framed photographs" widths={[640, 1080, 1869, 2600]} sizes="100vw" />
+      </div>
+
+      <section class="band">
+        <h2>How it works</h2>
+        <ol class="steps">
+          {steps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="band band-dark" id="collections">
+        <h2>Start with a look</h2>
+        <p class="band-lead">
+          Three directions, each with furniture, fabrics and finishes that belong together. Pick the one that feels
+          like your place and we will guide you through the combinations.
+        </p>
+        <div class="collections">
+          {collections.map((item) => (
+            <figure>
+              <Image src={item.image} alt={item.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 30vw, 100vw" />
+              <figcaption><strong>{item.name}</strong>{item.look}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <section class="band">
+        <h2>Then choose the pieces</h2>
+        <p class="band-lead">
+          We narrow the options down to a few good ones. With The Turnkey Edit you choose between two
+          headboards, soft upholstery or natural timber, and two bedside tables, simple timber or sculptural
+          stone-look. We build the room around them.
+        </p>
+        <div class="pieces">
+          {rooms.map((item) => (
+            <figure>
+              <Image src={item.image} alt={item.alt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 45vw, 100vw" />
+              <figcaption><strong>{item.label}</strong>{item.look}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="credit">
+          Images on this page are computer visualisations from Skapari’s conceptual projects. They show a style and
+          a level of finish, not completed properties or the exact pieces supplied.
+        </p>
+      </section>
+
+      <section class="band essentials">
+        <div>
+          <h2>The things guests notice when they are missing</h2>
+          <p>
+            Furniture is half the job. We also put together the everyday items a guest expects to find, matched to
+            the size and type of your property.
+          </p>
+        </div>
+        <dl>
+          {essentials.map((item) => (
+            <div>
+              <dt>{item.room}</dt>
+              <dd>{item.items}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="band questions">
+        <h2>Good to know</h2>
+        <div>
+          {questions.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="band band-dark start" id="start">
+        <div class="start-copy">
+          <h2>Tell us about your space</h2>
+          <p>
+            Fill in the basics and we will turn them into an email for you to send. Attach your photographs, video
+            and any plans before it goes.
+          </p>
+          <p>
+            Prefer to talk?<br />
+            Jacky Greig <a href="tel:+27833266078">+27 (0)83 326 6078</a><br />
+            Riejean Joubert <a href="tel:+27719176511">+27 (0)71 917 6511</a>
+          </p>
+        </div>
+
+        <form id="stay-form" data-emails={enquiryEmails}>
+          <label class="full">Your name <input name="Name" autocomplete="name" required /></label>
+          <label>
+            I am interested in
+            <select name="Package">
+              <option>Not sure yet</option>
+              <option>The Design Edit</option>
+              <option>The Turnkey Edit</option>
+            </select>
+          </label>
+          <label>
+            Type of property
+            <select name="Property">
+              <option>Airbnb or holiday rental</option>
+              <option>B&amp;B or guesthouse</option>
+              <option>My own home</option>
+              <option>Investment property</option>
+            </select>
+          </label>
+          <label>Where is it? <input name="Location" placeholder="Town or suburb" required /></label>
+          <label>Number of rooms <input name="Rooms" type="number" min="1" inputmode="numeric" required /></label>
+          <label class="full">Approximate budget in rand <input name="Budget" placeholder="A rough figure is fine" /></label>
+          <label class="full">What would you like to achieve? <textarea name="Brief" rows="4"></textarea></label>
+          <div class="full form-actions">
+            <button class="button button-light" type="submit">Create my email</button>
+            <button class="text-button" type="button" id="copy-brief">Copy it instead</button>
+          </div>
+          <p class="full form-status" id="form-status" role="status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+  <Footer />
+</Layout>
+
+<script>
+  const form = document.getElementById('stay-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  if (form && status) {
+    const emails = form.dataset.emails ?? '';
+    const packageField = form.elements.namedItem('Package') as HTMLSelectElement;
+
+    // Ads can preselect a package: /stay?package=design or /stay?package=turnkey
+    const requested = new URLSearchParams(window.location.search).get('package');
+    if (requested === 'design') packageField.value = 'The Design Edit';
+    if (requested === 'turnkey') packageField.value = 'The Turnkey Edit';
+
+    document.querySelectorAll<HTMLElement>('[data-choose]').forEach((link) => {
+      link.addEventListener('click', () => {
+        packageField.value = link.dataset.choose ?? packageField.value;
+      });
+    });
+
+    const buildBrief = () => {
+      const lines: string[] = [];
+      new FormData(form).forEach((value, key) => {
+        if (String(value).trim()) lines.push(`${key}: ${String(value).trim()}`);
+      });
+      return lines.join('\n');
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const body = `${buildBrief()}\n\n(Please attach photographs or a video, measurements and any floor plans before sending.)`;
+      window.location.href = `mailto:${emails}?subject=${encodeURIComponent('Skapari Stay enquiry')}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
+      status.textContent = 'Your email app should open with your brief. Nothing is sent until you press send. If it does not open, use “Copy it instead”.';
+    });
+
+    document.getElementById('copy-brief')?.addEventListener('click', async () => {
+      if (!form.reportValidity()) return;
+      const addresses = emails.split(',').join(' and ');
+      try {
+        await navigator.clipboard.writeText(buildBrief());
+        status.textContent = `Copied. Paste it into an email to ${addresses}.`;
+      } catch {
+        status.textContent = `Your browser blocked copying. Please email ${addresses}.`;
+      }
+    });
+  }
+</script>
+
+<style>
+  .stay {
+    --navy: #0f062f;
+    --pale: #f2f2f2;
+    --gutter: clamp(1.5rem, 6vw, 6rem);
+    color: var(--navy);
+  }
+
+  .stay :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 4vw, 3.25rem);
+    line-height: 1.2;
+    max-width: 18ch;
+    margin: 0 0 1.5rem;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-weight: 300;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  /* The menu button is fixed, so it needs its own background over photographs and white sections. */
+  .stay :global(#nav-toggle) {
+    padding: 0.75rem;
+    background: var(--navy);
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    background: var(--navy);
+    color: var(--pale);
+  }
+
+  .hero-image {
+    order: -1;
+    height: 38svh;
+  }
+
+  .hero-copy {
+    padding: 1.5rem var(--gutter) 3rem;
+  }
+
+  .stay .hero-copy :global(.hero-logo) {
+    width: 13rem;
+    height: auto;
+    margin: 0 0 1rem -0.6rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(4.5rem, 11vw, 9rem);
+    line-height: 0.95;
+    margin: 0 0 1.25rem;
+  }
+
+  .hero-line {
+    font-weight: 300;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .hero-copy p {
+    max-width: 34rem;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: 42fr 58fr;
+      height: calc(100svh - 1rem);
+      min-height: 36rem;
+      max-height: 60rem;
+    }
+
+    .hero-image {
+      order: 0;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .hero-image :global(img) {
+      object-position: 68% 50%;
+    }
+
+    .hero-copy {
+      align-self: center;
+      padding-block: 2rem;
+      padding-right: 3rem;
+    }
+  }
+
+  /* Buttons */
+  .button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.8rem 1.6rem;
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .button:hover {
+    background: transparent;
+    color: var(--navy);
+  }
+
+  .button-light {
+    border-color: #fff;
+    background: #fff;
+    color: var(--navy);
+  }
+
+  .button-light:hover {
+    background: transparent;
+    color: #fff;
+  }
+
+  .stay a:focus-visible,
+  .stay button:focus-visible,
+  .stay summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* Sections */
+  .band {
+    padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
+  }
+
+  .band-dark {
+    background: var(--navy);
+    color: var(--pale);
+  }
+
+  .band-lead {
+    max-width: 40rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .intro p {
+    max-width: 44rem;
+  }
+
+  .intro .statement {
+    max-width: 26ch;
+    font-weight: 100;
+    font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+    line-height: 1.35;
+    margin-bottom: 1.75rem;
+  }
+
+  .packages {
+    padding-top: 0;
+  }
+
+  .package-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .package {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--navy);
+  }
+
+  .package-dark {
+    background: var(--navy);
+    color: var(--pale);
+  }
+
+  .package h3 {
+    font-weight: 100;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .package-line {
+    font-weight: 300;
+    font-size: 1.1rem;
+  }
+
+  .package ul {
+    width: 100%;
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1.5rem;
+  }
+
+  .package li {
+    padding: 0.55rem 0;
+    border-top: 1px solid rgb(127 122 145 / 0.45);
+  }
+
+  .package-price {
+    margin-top: auto;
+    margin-bottom: 0;
+    font-weight: 600;
+  }
+
+  .wide-image {
+    height: clamp(16rem, 70vh, 44rem);
+  }
+
+  .steps {
+    display: grid;
+    gap: 2rem;
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    counter-reset: step;
+  }
+
+  .steps li {
+    counter-increment: step;
+    padding-top: 1rem;
+    border-top: 1px solid var(--navy);
+  }
+
+  .steps li::before {
+    content: counter(step);
+    font-weight: 100;
+    font-size: 3.5rem;
+    line-height: 1.2;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  .collections,
+  .pieces {
+    display: grid;
+    gap: 2rem 1.5rem;
+  }
+
+  .collections :global(img) {
+    aspect-ratio: 3 / 2;
+    height: auto;
+  }
+
+  .pieces :global(img) {
+    aspect-ratio: 3 / 2;
+    height: auto;
+  }
+
+  figcaption {
+    padding-top: 0.9rem;
+  }
+
+  figcaption strong {
+    display: block;
+    font-weight: 300;
+    font-size: 1.25rem;
+  }
+
+  .credit {
+    max-width: 44rem;
+    margin: 2rem 0 0;
+    font-size: 0.85rem;
+  }
+
+  .essentials {
+    background: var(--pale);
+  }
+
+  .essentials dl {
+    margin: 0;
+  }
+
+  .essentials dl div {
+    padding: 1rem 0;
+    border-top: 1px solid var(--navy);
+  }
+
+  .essentials dt {
+    font-weight: 300;
+    font-size: 1.25rem;
+  }
+
+  .essentials dd {
+    margin: 0;
+  }
+
+  details {
+    border-top: 1px solid var(--navy);
+  }
+
+  details:last-child {
+    border-bottom: 1px solid var(--navy);
+  }
+
+  summary {
+    padding: 1.1rem 0;
+    font-weight: 300;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  details p {
+    max-width: 40rem;
+  }
+
+  /* Enquiry */
+  .start a {
+    color: #fff;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  form {
+    display: grid;
+    gap: 1.25rem 1.5rem;
+  }
+
+  label {
+    margin: 0;
+  }
+
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 0.35rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #fff;
+    border-radius: 0;
+    background: #fff;
+    color: var(--navy);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  ::placeholder {
+    color: #6a6578;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+  }
+
+  .form-actions .button {
+    margin: 0;
+  }
+
+  .text-button {
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .form-status {
+    min-height: 1.8em;
+    margin: 0;
+  }
+
+  @media (min-width: 600px) {
+    form {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .package-grid,
+    .pieces {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .steps,
+    .collections {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .collections :global(img) {
+      aspect-ratio: 4 / 5;
+    }
+
+    .essentials,
+    .questions,
+    .start {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(.stay)) {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

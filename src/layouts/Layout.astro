@@ -9,9 +9,15 @@ import icon32 from '../assets/icons/Icon-72.png';
 interface Props {
 	title: string;
 	noindex?: boolean;
+	/** Search and social preview text. */
+	description?: string;
+	/** Social preview image: a path inside public/, e.g. "images/stay/share.jpg" (1200x630). */
+	shareImage?: string;
 }
 
-const { title, noindex = false } = Astro.props;
+const { title, noindex = false, description, shareImage } = Astro.props;
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const shareImageUrl = shareImage && new URL(`${import.meta.env.BASE_URL}${shareImage}`, Astro.site).href;
 ---
 
 <!DOCTYPE html>
@@ -25,6 +31,24 @@ const { title, noindex = false } = Astro.props;
 	<!-- Styles are imported via Astro import -->
 	<link href="https://fonts.googleapis.com/css?family=Montserrat:100,300,600&display=swap" rel="stylesheet">
 	<title>{title}</title>
+	{description && <meta name="description" content={description} />}
+	{description && (
+		<>
+			<meta property="og:type" content="website" />
+			<meta property="og:site_name" content="Skapari" />
+			<meta property="og:title" content={title} />
+			<meta property="og:description" content={description} />
+			<meta property="og:url" content={pageUrl} />
+		</>
+	)}
+	{shareImageUrl && (
+		<>
+			<meta property="og:image" content={shareImageUrl} />
+			<meta property="og:image:width" content="1200" />
+			<meta property="og:image:height" content="630" />
+			<meta name="twitter:card" content="summary_large_image" />
+		</>
+	)}
 </head>
 <body class="skapari">
 <slot />
