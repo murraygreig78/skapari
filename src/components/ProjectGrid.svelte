@@ -10,6 +10,18 @@
     { id: 'Conceptual', label: 'Conceptual' }
   ];
 
+  // The list shows at most this many paragraphs; longer descriptions end in an ellipsis.
+  const LIST_PARAGRAPHS = 2;
+
+  function listParagraphs(description) {
+    const paragraphs = description.split(/\n+/).filter(Boolean);
+    if (paragraphs.length <= LIST_PARAGRAPHS) return paragraphs;
+    const shown = paragraphs.slice(0, LIST_PARAGRAPHS);
+    const last = shown.length - 1;
+    shown[last] = shown[last].replace(/[.\s]+$/, '') + '…';
+    return shown;
+  }
+
   function setStatus(status) {
     selectedStatus = status;
   }
@@ -72,7 +84,7 @@
                         <div class="col-md-6 mb-4"> 
                             <h4 class="mb-4">{project.name}</h4>
                             {#if project.description}
-                              {#each project.description.split(/\n+/).filter(Boolean) as paragraph}
+                              {#each listParagraphs(project.description) as paragraph}
                                 <p class="small">{paragraph}</p>
                               {/each}
                             {/if}

@@ -12,6 +12,15 @@ import Layout from '../../layouts/Layout.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 
+// Long descriptions show this many paragraphs, with the rest behind "Read more".
+const INTRO_PARAGRAPHS = 3;
+const descriptionParagraphs: string[] =
+  project && 'description' in project && project.description
+    ? project.description.split(/\n+/).filter(Boolean)
+    : [];
+const introParagraphs = descriptionParagraphs.slice(0, INTRO_PARAGRAPHS);
+const moreParagraphs = descriptionParagraphs.slice(INTRO_PARAGRAPHS);
+
 // Cloudflare Image Resizing helper
 const USE_CLOUDFLARE_IMAGE_RESIZING = import.meta.env.PROD; // raw images in local dev (no /cdn-cgi/ locally)
 
@@ -77,10 +86,26 @@ const optimizedImages = project?.images?.map((img, idx) => {
         </div>
         <div class="row">
           <div class="col-md-10 offset-md-1">
-            {'description' in project && project.description && (
-              project.description.split(/\n+/).filter(Boolean).map((paragraph) => (
-                <p class="well">{paragraph}</p>
-              ))
+            {introParagraphs.map((paragraph, idx) => (
+              <p class="well">
+                {paragraph}
+                {idx === introParagraphs.length - 1 && moreParagraphs.length > 0 && (
+                  <>
+                    {' '}
+                    <button type="button" class="read-more-toggle" aria-expanded="false" aria-controls="project-description-more">Read more &rsaquo;</button>
+                  </>
+                )}
+              </p>
+            ))}
+            {moreParagraphs.length > 0 && (
+              <div id="project-description-more" hidden>
+                {moreParagraphs.map((paragraph) => (
+                  <p class="well">{paragraph}</p>
+                ))}
+                <p class="well">
+                  <button type="button" class="read-more-toggle" aria-expanded="true" aria-controls="project-description-more">&lsaquo; Hide</button>
+                </p>
+              </div>
             )}
             <div class="row">
               {optimizedImages.length > 0 ? (
@@ -132,7 +157,39 @@ const optimizedImages = project?.images?.map((img, idx) => {
   </section>
   <Footer/>
 </Layout>
+<script>
+  const more = document.getElementById('project-description-more');
+  const toggles = document.querySelectorAll<HTMLButtonElement>('.read-more-toggle');
+  const [readMore] = toggles;
+
+  toggles.forEach((toggle) => {
+    toggle.addEventListener('click', () => {
+      if (!more || !readMore) return;
+      const opening = more.hidden;
+      more.hidden = !opening;
+      readMore.hidden = opening;
+      toggles.forEach((t) => t.setAttribute('aria-expanded', String(opening)));
+      if (!opening) readMore.focus();
+    });
+  });
+</script>
 <style>
+  .read-more-toggle {
+    background: none;
+    border: 0;
+    padding: 0;
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .read-more-toggle:hover,
+  .read-more-toggle:focus-visible {
+    opacity: 0.7;
+  }
   .project-thumb img {
     width: 100%;
     max-height: 150px;
