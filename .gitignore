@@ -3,3 +3,9 @@ node_modules/*
 git.txt
 sourcefiles/*
 /sourcefiles/
+
+# macOS Finder metadata
+.DS_Store
+
+# Local reference material (not part of the site)
+/reference/
