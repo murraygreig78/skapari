@@ -1,0 +1,662 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { Image } from 'astro:assets';
+import logo from '../assets/images/skapari.svg';
+import heroImage from '../assets/images/bespoke/sleeper-sofa-room.jpg';
+import sofaImage from '../assets/images/bespoke/sleeper-sofa.jpg';
+import sofaDetailImage from '../assets/images/bespoke/sleeper-sofa-detail.jpg';
+
+// Unlisted campaign page, like /stay: not linked from any navigation.
+// Remove `noindex` below if the client wants it to appear in search results.
+
+const enquiryEmails = 'jacky@skapari.co.za,riejean@skapari.co.za';
+
+// To add a piece: put its images in src/assets/images/bespoke, import them above and add an entry here.
+// It appears on the page and in the enquiry form. Ads can preselect it with /bespoke?piece=<slug>.
+const pieces = [
+  {
+    slug: 'sleeper-sofa',
+    name: 'The sleeper sofa',
+    line: 'A sofa by day. A bed when someone stays.',
+    body: [
+      'A sleeper sofa has to earn its place twice. This one is designed to look like a sofa first, with soft, rounded cushions, sloping arms and piped edges, so that nothing about it announces the bed inside.',
+      'It suits a studio apartment, a family hotel room, or a study that becomes a guest room a few times a year.',
+    ],
+    optionsTitle: 'Make it yours',
+    options: ['The width, to suit your wall', 'The fabric and colour', 'The arms, cushions and piping', 'The finish on the feet'],
+    image: sofaImage,
+    alt: 'Blue upholstered three-seater sleeper sofa in front of a large floral portrait and a slatted timber wall',
+    detail: sofaDetailImage,
+    detailAlt: 'Close view of the sofa arm, showing woven blue fabric, a soft cushion and piped seams',
+  },
+];
+
+const choices = [
+  { name: 'Size', detail: 'Made to the measurements of your room, including the awkward ones' },
+  { name: 'Shape', detail: 'Arms, backs, edges and legs, drawn to suit the rest of the space' },
+  { name: 'Material', detail: 'Fabrics, timbers and finishes chosen for how the piece will be used' },
+  { name: 'Purpose', detail: 'Sleeping, storing, working or seating one more person at supper' },
+];
+
+const steps = [
+  {
+    title: 'Tell us what you need',
+    body: 'Send photographs of the room, rough measurements and a few lines about what the piece has to do.',
+  },
+  {
+    title: 'We design it with you',
+    body: 'We work out the proportions, materials and details, and refine them with you before anything is made.',
+  },
+  {
+    title: 'We have it made',
+    body: 'Once you approve the design and the quote, we see the piece through from production to your room.',
+  },
+];
+
+const questions = [
+  {
+    q: 'Can you design something that is not shown here?',
+    a: 'Yes. The pieces on this page are examples, not a catalogue. Tell us what you have in mind, even if it is only a problem you need to solve.',
+  },
+  {
+    q: 'Do I need drawings?',
+    a: 'No. Photographs, basic measurements and a description are enough to start. A picture of something you like also helps.',
+  },
+  {
+    q: 'What will it cost?',
+    a: 'It depends on the size, the materials and how complex the piece is. Give us a rough budget and we will design with it in mind, then quote before anything is made.',
+  },
+  {
+    q: 'How long will it take?',
+    a: 'That depends on the piece and the materials. We will give you a timeline with your quote. If you are working to a date, tell us at the start.',
+  },
+  {
+    q: 'Can you make more than one?',
+    a: 'Yes. We design for hotels, so furnishing several rooms with the same piece is familiar work.',
+  },
+];
+---
+
+<Layout
+  title="Skapari Bespoke | Custom furniture designed for your space"
+  description="Bespoke furniture from a hotel design studio. We design pieces around your room, your measurements and the way you live, starting with the sleeper sofa."
+  shareImage="images/bespoke/skapari-bespoke-share.jpg"
+  noindex
+>
+  <div class="wrapper bespoke">
+    <Nav navclass="header bg-dark" />
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <Image src={logo} alt="Skapari" class="hero-logo" loading="eager" />
+          <h1>bespoke</h1>
+          <p class="hero-line">Your room. Your measurements. Your piece.</p>
+          <p>
+            Custom furniture for homes, guesthouses and hotels, designed around your space by a studio that knows
+            how rooms work.
+          </p>
+          <a class="button button-light" href="#start">Start your piece</a>
+        </div>
+        <div class="hero-image">
+          <Image
+            src={heroImage}
+            alt="Blue sleeper sofa beside a brass lamp, with a colourful floral portrait on the timber wall behind it"
+            widths={[640, 936]}
+            sizes="(min-width: 900px) 58vw, 100vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+        </div>
+      </section>
+
+      <section class="band intro">
+        <p class="statement">
+          Sometimes the right piece does not exist yet. The gap is too narrow, the colour is wrong or it needs to do
+          two jobs. So we design it.
+        </p>
+        <p>
+          Skapari designs hotel interiors across Africa and the Middle East, where furniture has to fit the room,
+          work hard and still look good. Skapari Bespoke brings the same thinking to a single piece, made for you.
+        </p>
+      </section>
+
+      {pieces.map((piece) => (
+        <section class="piece" id={piece.slug}>
+          <div class="wide-image">
+            <Image src={piece.image} alt={piece.alt} widths={[640, 1080, 1896]} sizes="100vw" />
+          </div>
+          <div class="band piece-body">
+            <div class="piece-copy">
+              <h2>{piece.name}</h2>
+              <p class="piece-line">{piece.line}</p>
+              {piece.body.map((paragraph) => <p>{paragraph}</p>)}
+              <h3>{piece.optionsTitle}</h3>
+              <ul>{piece.options.map((option) => <li>{option}</li>)}</ul>
+              <a class="button" href="#start" data-choose={piece.slug}>Ask about this piece</a>
+            </div>
+            <div class="piece-detail">
+              <Image src={piece.detail} alt={piece.detailAlt} widths={[480, 927]} sizes="(min-width: 900px) 40vw, 100vw" />
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <section class="band choices">
+        <div>
+          <h2>If it is for your space, it should fit your space</h2>
+          <p>
+            The sleeper sofa is one example. We can adapt a piece we have already designed, or start from nothing
+            and draw one around your needs.
+          </p>
+        </div>
+        <dl>
+          {choices.map((item) => (
+            <div>
+              <dt>{item.name}</dt>
+              <dd>{item.detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section class="band">
+        <h2>How it works</h2>
+        <ol class="steps">
+          {steps.map((step) => (
+            <li>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="band questions">
+        <h2>Good to know</h2>
+        <div>
+          {questions.map((item) => (
+            <details>
+              <summary>{item.q}</summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section class="band band-dark start" id="start">
+        <div class="start-copy">
+          <h2>Tell us what you have in mind</h2>
+          <p>
+            Fill in the basics and we will turn them into an email for you to send. Attach photographs of your room
+            and anything that inspires you before it goes.
+          </p>
+          <p>
+            Prefer to talk?<br />
+            Jacky Greig <a href="tel:+27833266078">+27 (0)83 326 6078</a><br />
+            Riejean Joubert <a href="tel:+27719176511">+27 (0)71 917 6511</a>
+          </p>
+        </div>
+
+        <form id="bespoke-form" data-emails={enquiryEmails}>
+          <label class="full">Your name <input name="Name" autocomplete="name" required /></label>
+          <label>
+            I am interested in
+            <select name="Piece">
+              <option data-slug="something-new">Something new</option>
+              {pieces.map((piece) => <option data-slug={piece.slug}>{piece.name}</option>)}
+            </select>
+          </label>
+          <label>
+            Where will it go?
+            <select name="Space">
+              <option>My own home</option>
+              <option>Holiday rental or guesthouse</option>
+              <option>Hotel</option>
+              <option>Office or other space</option>
+            </select>
+          </label>
+          <label>Town or suburb <input name="Location" required /></label>
+          <label>How many do you need? <input name="Quantity" type="number" min="1" value="1" inputmode="numeric" required /></label>
+          <label>Approximate size <input name="Size" placeholder="Width, depth and height" /></label>
+          <label>Approximate budget in rand <input name="Budget" placeholder="A rough figure is fine" /></label>
+          <label class="full">What does the piece need to do? <textarea name="Brief" rows="4"></textarea></label>
+          <div class="full form-actions">
+            <button class="button button-light" type="submit">Create my email</button>
+            <button class="text-button" type="button" id="copy-brief">Copy it instead</button>
+          </div>
+          <p class="full form-status" id="form-status" role="status"></p>
+        </form>
+      </section>
+    </main>
+  </div>
+  <Footer />
+</Layout>
+
+<script>
+  const form = document.getElementById('bespoke-form') as HTMLFormElement | null;
+  const status = document.getElementById('form-status');
+
+  if (form && status) {
+    const emails = form.dataset.emails ?? '';
+    const pieceField = form.elements.namedItem('Piece') as HTMLSelectElement;
+
+    const choosePiece = (slug: string | null | undefined) => {
+      const option = Array.from(pieceField.options).find((item) => item.dataset.slug === slug);
+      if (option) option.selected = true;
+    };
+
+    // Ads can preselect a piece: /bespoke?piece=sleeper-sofa
+    choosePiece(new URLSearchParams(window.location.search).get('piece'));
+
+    document.querySelectorAll<HTMLElement>('[data-choose]').forEach((link) => {
+      link.addEventListener('click', () => choosePiece(link.dataset.choose));
+    });
+
+    const buildBrief = () => {
+      const lines: string[] = [];
+      new FormData(form).forEach((value, key) => {
+        if (String(value).trim()) lines.push(`${key}: ${String(value).trim()}`);
+      });
+      return lines.join('\n');
+    };
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const body = `${buildBrief()}\n\n(Please attach photographs of the room and any reference pictures before sending.)`;
+      window.location.href = `mailto:${emails}?subject=${encodeURIComponent('Skapari Bespoke enquiry')}&body=${encodeURIComponent(body.replace(/\n/g, '\r\n'))}`;
+      status.textContent = 'Your email app should open with your brief. Nothing is sent until you press send. If it does not open, use “Copy it instead”.';
+    });
+
+    document.getElementById('copy-brief')?.addEventListener('click', async () => {
+      if (!form.reportValidity()) return;
+      const addresses = emails.split(',').join(' and ');
+      try {
+        await navigator.clipboard.writeText(buildBrief());
+        status.textContent = `Copied. Paste it into an email to ${addresses}.`;
+      } catch {
+        status.textContent = `Your browser blocked copying. Please email ${addresses}.`;
+      }
+    });
+  }
+</script>
+
+<style>
+  .bespoke {
+    --navy: #0f062f;
+    --pale: #f2f2f2;
+    --gutter: clamp(1.5rem, 6vw, 6rem);
+    color: var(--navy);
+  }
+
+  .bespoke :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  h2 {
+    font-size: clamp(1.9rem, 4vw, 3.25rem);
+    line-height: 1.2;
+    max-width: 18ch;
+    margin: 0 0 1.5rem;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-weight: 300;
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+
+  /* The menu button is fixed, so it needs its own background over photographs and white sections. */
+  .bespoke :global(#nav-toggle) {
+    padding: 0.75rem;
+    background: var(--navy);
+  }
+
+  /* Hero */
+  .hero {
+    display: grid;
+    background: var(--navy);
+    color: var(--pale);
+  }
+
+  .hero-image {
+    order: -1;
+    height: 38svh;
+  }
+
+  .hero-image :global(img) {
+    object-position: 50% 78%;
+  }
+
+  .hero-copy {
+    padding: 1.5rem var(--gutter) 3rem;
+  }
+
+  .bespoke .hero-copy :global(.hero-logo) {
+    width: 13rem;
+    height: auto;
+    margin: 0 0 1rem -0.6rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(3.5rem, 6.5vw, 7rem);
+    line-height: 0.95;
+    margin: 0 0 1.25rem;
+  }
+
+  .hero-line {
+    font-weight: 300;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+
+  .hero-copy p {
+    max-width: 34rem;
+  }
+
+  @media (min-width: 900px) {
+    .hero {
+      grid-template-columns: 42fr 58fr;
+      height: calc(100svh - 1rem);
+      min-height: 36rem;
+      max-height: 60rem;
+    }
+
+    .hero-image {
+      order: 0;
+      height: 100%;
+      min-height: 0;
+    }
+
+    .hero-image :global(img) {
+      object-position: 30% 100%;
+    }
+
+    .hero-copy {
+      align-self: center;
+      padding-block: 2rem;
+      padding-right: 3rem;
+    }
+  }
+
+  /* Buttons */
+  .button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.8rem 1.6rem;
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: #fff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .button:hover {
+    background: transparent;
+    color: var(--navy);
+  }
+
+  .button-light {
+    border-color: #fff;
+    background: #fff;
+    color: var(--navy);
+  }
+
+  .button-light:hover {
+    background: transparent;
+    color: #fff;
+  }
+
+  .bespoke a:focus-visible,
+  .bespoke button:focus-visible,
+  .bespoke summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* Sections */
+  .band {
+    padding: clamp(3.5rem, 8vw, 7rem) var(--gutter);
+  }
+
+  .band-dark {
+    background: var(--navy);
+    color: var(--pale);
+  }
+
+  .intro p {
+    max-width: 44rem;
+  }
+
+  .intro .statement {
+    max-width: 26ch;
+    font-weight: 100;
+    font-size: clamp(1.6rem, 3.6vw, 2.9rem);
+    line-height: 1.35;
+    margin-bottom: 1.75rem;
+  }
+
+  /* Pieces */
+  .wide-image {
+    aspect-ratio: 5 / 4;
+  }
+
+  .wide-image :global(img) {
+    object-position: 50% 95%;
+  }
+
+  .piece-body {
+    display: grid;
+    gap: 3rem;
+  }
+
+  .piece-line {
+    font-weight: 300;
+    font-size: 1.25rem;
+  }
+
+  .piece-copy p {
+    max-width: 36rem;
+  }
+
+  .piece-copy h3 {
+    margin-top: 2rem;
+  }
+
+  .piece-copy ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 1rem;
+  }
+
+  .piece-copy li {
+    padding: 0.55rem 0;
+    border-top: 1px solid rgb(127 122 145 / 0.45);
+  }
+
+  .piece-detail {
+    aspect-ratio: 4 / 5;
+  }
+
+  .steps {
+    display: grid;
+    gap: 2rem;
+    list-style: none;
+    padding: 0;
+    margin: 2.5rem 0 0;
+    counter-reset: step;
+  }
+
+  .steps li {
+    counter-increment: step;
+    padding-top: 1rem;
+    border-top: 1px solid var(--navy);
+  }
+
+  .steps li::before {
+    content: counter(step);
+    font-weight: 100;
+    font-size: 3.5rem;
+    line-height: 1.2;
+  }
+
+  .choices {
+    background: var(--pale);
+  }
+
+  .choices dl {
+    margin: 0;
+  }
+
+  .choices dl div {
+    padding: 1rem 0;
+    border-top: 1px solid var(--navy);
+  }
+
+  .choices dt {
+    font-weight: 300;
+    font-size: 1.25rem;
+  }
+
+  .choices dd {
+    margin: 0;
+  }
+
+  details {
+    border-top: 1px solid var(--navy);
+  }
+
+  details:last-child {
+    border-bottom: 1px solid var(--navy);
+  }
+
+  summary {
+    padding: 1.1rem 0;
+    font-weight: 300;
+    font-size: 1.1rem;
+    cursor: pointer;
+  }
+
+  details p {
+    max-width: 40rem;
+  }
+
+  /* Enquiry */
+  .start a {
+    color: #fff;
+    text-decoration: underline;
+    white-space: nowrap;
+  }
+
+  form {
+    display: grid;
+    gap: 1.25rem 1.5rem;
+  }
+
+  label {
+    margin: 0;
+  }
+
+  input,
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    margin-top: 0.35rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #fff;
+    border-radius: 0;
+    background: #fff;
+    color: var(--navy);
+    font: inherit;
+    font-size: 1rem;
+  }
+
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  ::placeholder {
+    color: #6a6578;
+  }
+
+  .form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.75rem;
+  }
+
+  .form-actions .button {
+    margin: 0;
+  }
+
+  .text-button {
+    padding: 0.5rem 0;
+    border: 0;
+    background: none;
+    color: #fff;
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .form-status {
+    min-height: 1.8em;
+    margin: 0;
+  }
+
+  @media (min-width: 600px) {
+    form {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .wide-image {
+      aspect-ratio: auto;
+      height: clamp(30rem, 52vw, 56rem);
+    }
+
+    .piece-body {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .choices,
+    .questions,
+    .start {
+      display: grid;
+      grid-template-columns: 2fr 3fr;
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has(.bespoke)) {
+      scroll-behavior: smooth;
+    }
+  }
+</style>
